@@ -123,10 +123,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Sidebar — desktop, starts below the header bar and expands on hover */}
-      <aside className="group/sidebar fixed bottom-0 left-0 top-14 z-30 hidden w-[72px] flex-col overflow-hidden border-r border-line/10 bg-sidebar transition-[width,box-shadow] duration-300 ease-out hover:w-[256px] hover:shadow-lift focus-within:w-[256px] lg:flex">
+      <aside className="group/sidebar fixed bottom-0 left-0 top-14 z-30 hidden w-[72px] flex-col overflow-hidden border-r border-line/10 bg-sidebar transition-[width,box-shadow] duration-300 ease-out hover:w-[256px] hover:shadow-lift has-[:focus-visible]:w-[256px] lg:flex">
         <nav className="flex-1 space-y-7 overflow-y-auto overflow-x-hidden px-3 pb-4 pt-4">
           <div>
-            <p className="mb-2 whitespace-nowrap px-4 text-[10.5px] font-medium uppercase tracking-[0.1em] text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
+            <p className="mb-2 whitespace-nowrap px-4 text-[10.5px] font-medium uppercase tracking-[0.1em] text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100">
               Workspace
             </p>
             <div className="space-y-0.5">
@@ -140,12 +140,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div>
             <div className="mb-2 flex items-center justify-between gap-2 px-4">
-              <p className="whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.1em] text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
+              <p className="whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.1em] text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100">
                 Studio
               </p>
               <Link
                 href="/app"
-                className="shrink-0 text-faint opacity-0 transition-opacity duration-200 hover:text-fg group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100"
+                className="shrink-0 text-faint opacity-0 transition-opacity duration-200 hover:text-fg group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100"
                 aria-label="All tools"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -174,8 +174,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href="/app/settings#connection"
               className="flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-[10px] border border-line/10 px-3 py-2 text-[11px] text-muted transition-colors hover:text-fg"
             >
-              <span className="size-2 shrink-0 rounded-full bg-amber-400" />
-              <span className="min-w-0 truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
+              <svg aria-hidden="true" viewBox="0 0 8 8" shapeRendering="geometricPrecision" className="h-2 w-2 shrink-0 text-amber-400">
+                <circle cx="4" cy="4" r="4" fill="currentColor" />
+              </svg>
+              <span className="min-w-0 truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100">
                 Demo workspace · local only
               </span>
             </Link>
@@ -190,12 +192,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line/15 bg-elevated text-[11px] font-semibold uppercase">
                   {(profile.name || email || "O").slice(0, 1)}
                 </span>
-                <span className="min-w-0 flex-1 opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
+                <span className="min-w-0 flex-1 opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100">
                   <span className="block truncate text-[12.5px] font-medium">{profile.name || "Creator"}</span>
                   <span className="block truncate text-[11px] text-faint">{email ?? "local session"}</span>
                 </span>
                 <MoreHorizontal
-                  className="h-4 w-4 shrink-0 text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100"
+                  className="h-4 w-4 shrink-0 text-faint opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100"
                   aria-hidden="true"
                 />
               </span>
@@ -281,7 +283,7 @@ function NavLink({
         )}
       />
       {children}
-      <span className="min-w-0 truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
+      <span className="min-w-0 truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100">
         {label}
       </span>
     </Link>
@@ -332,7 +334,11 @@ function Notifications() {
     <div className="relative" ref={ref}>
       <button onClick={toggle} className="icon-btn" aria-label={`Notifications${unread ? ` (${unread} unread)` : ""}`} aria-expanded={open}>
         <Bell className="h-[15px] w-[15px]" />
-        {unread > 0 ? <span className="absolute right-2 top-2 size-1.5 rounded-full bg-accent" /> : null}
+        {unread > 0 ? (
+          <svg aria-hidden="true" viewBox="0 0 8 8" shapeRendering="geometricPrecision" className="absolute right-2 top-2 h-1.5 w-1.5 text-accent">
+            <circle cx="4" cy="4" r="4" fill="currentColor" />
+          </svg>
+        ) : null}
       </button>
       {open ? (
         <div

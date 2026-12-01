@@ -265,7 +265,7 @@ function PromptComposer() {
           className="w-full resize-none bg-transparent px-4 pt-3.5 text-[14.5px] leading-relaxed outline-none placeholder:text-faint"
         />
         <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
-          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,black_calc(100%-18px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TOOLS.map((t) => {
               const Icon = TOOL_ICONS[t.id];
               const isActive = tool === t.id;
