@@ -269,7 +269,7 @@ export function ProjectFormDialog({ open, onClose }: { open: boolean; onClose: (
             </label>
             <input
               id="new-project-folder"
-              className="input"
+              className="input [&::-webkit-calendar-picker-indicator]:hidden"
               list="orbit-folders"
               value={folder}
               onChange={(e) => setFolder(e.target.value)}
