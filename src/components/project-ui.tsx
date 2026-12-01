@@ -269,16 +269,10 @@ export function ProjectFormDialog({ open, onClose }: { open: boolean; onClose: (
             </label>
             <input
               id="new-project-folder"
-              className="input [&::-webkit-calendar-picker-indicator]:hidden"
-              list="orbit-folders"
+              className="input"
               value={folder}
               onChange={(e) => setFolder(e.target.value)}
             />
-            <datalist id="orbit-folders">
-              {folders.map((f) => (
-                <option key={f} value={f} />
-              ))}
-            </datalist>
             {folders.length > 0 ? (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {folders.slice(0, 4).map((f) => (

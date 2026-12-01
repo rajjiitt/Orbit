@@ -73,6 +73,7 @@ export default function ProjectDetailPage() {
     const snap = { description, folder, tags };
     const saved = lastSaved.current;
     if (saved.description === snap.description && saved.folder === snap.folder && saved.tags === snap.tags) {
+      setStatus((s) => (s === "saving" ? "idle" : s));
       return;
     }
     setStatus("saving");
