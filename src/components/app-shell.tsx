@@ -342,7 +342,7 @@ function Notifications() {
       </button>
       {open ? (
         <div
-          className="absolute right-0 top-[calc(100%+8px)] z-50 w-[min(340px,calc(100vw-24px))] animate-menu-in rounded-[14px] border border-line/10 p-1.5 shadow-lift"
+          className="fixed inset-x-3 top-[62px] z-50 animate-menu-in rounded-[14px] border border-line/10 p-1.5 shadow-lift sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[min(340px,calc(100vw-24px))]"
           style={{ background: "rgb(var(--menu) / var(--menu-alpha))", backdropFilter: "blur(24px) saturate(1.8)" }}
         >
           <div className="flex items-center justify-between px-2.5 py-2">
