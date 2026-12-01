@@ -24,7 +24,7 @@ import {
   UserRound,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { Menu, Spinner, Tooltip } from "@/components/ui";
+import { Menu, Spinner, StatusDot, Tooltip } from "@/components/ui";
 import { TOOLS } from "@/lib/tools";
 import { useWorkspace } from "@/lib/workspace";
 import { cn, timeAgo } from "@/lib/utils";
@@ -78,46 +78,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen">
       {/* Top bar — full width so the rail starts at its bottom edge */}
       <header className="sticky top-0 z-40 border-b border-line/10 bg-bg/75 backdrop-blur-md">
-        <div className="relative lg:pl-[72px]">
-          <Link
-            href="/app"
-            className="absolute left-4 top-1/2 flex -translate-y-1/2 items-center gap-2 lg:left-6"
-            aria-label="ORBIT workspace"
-          >
+        <div className="relative flex h-14 w-full items-center gap-3 px-4 lg:px-6">
+          <Link href="/app" className="flex shrink-0 items-center gap-2" aria-label="ORBIT workspace">
             <span className="text-[12px] font-semibold tracking-[0.24em]">ORBIT</span>
             <span className="rounded-full border border-accent/25 bg-accent/10 px-1.5 py-[2px] text-[8.5px] font-semibold uppercase leading-none tracking-[0.16em] text-accent">
               Free
             </span>
           </Link>
 
-          <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center gap-3 pl-[124px] pr-4 lg:pl-[148px] lg:pr-10">            <button
-              onClick={() => setPaletteOpen(true)}
-              className="group flex h-9 min-w-0 flex-1 max-w-[420px] items-center gap-2.5 rounded-full border border-line/10 px-3.5 text-[12.5px] text-faint transition-colors hover:border-line/20 hover:text-muted"
-              style={{ background: "rgb(var(--line) / 0.03)" }}
-            >
-              <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-1 truncate text-left">Search projects, outputs, tools…</span>
-              <kbd className="kbd hidden sm:inline">⌘K</kbd>
-            </button>
+          <button
+            onClick={() => setPaletteOpen(true)}
+            className="group flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-line/10 px-3.5 text-[12.5px] text-faint transition-colors hover:border-line/20 hover:text-muted lg:absolute lg:left-1/2 lg:top-1/2 lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2"
+            style={{ background: "rgb(var(--line) / 0.03)" }}
+          >
+            <Search className="h-3.5 w-3.5 shrink-0" />
+            <span className="flex-1 truncate text-left">Search projects, outputs, tools…</span>
+            <kbd className="kbd hidden sm:inline">⌘K</kbd>
+          </button>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1.5">
-              <Notifications />
-              <Tooltip label="Toggle theme">
-                <ThemeToggle />
-              </Tooltip>
-              <span className="lg:hidden">
-                <Menu
-                  align="right"
-                  minWidth={216}
-                  items={accountItems}
-                  trigger={
-                    <span className="grid h-9 w-9 place-items-center rounded-full border border-line/15 bg-elevated text-[11px] font-semibold uppercase text-fg">
-                      {(profile.name || email || "O").slice(0, 1)}
-                    </span>
-                  }
-                />
-              </span>
-            </div>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <Notifications />
+            <Tooltip label="Toggle theme">
+              <ThemeToggle />
+            </Tooltip>
+            <Menu
+              align="right"
+              minWidth={216}
+              items={accountItems}
+              trigger={
+                <span className="grid h-9 w-9 place-items-center rounded-full border border-line/15 bg-elevated text-[11px] font-semibold uppercase text-fg">
+                  {(profile.name || email || "O").slice(0, 1)}
+                </span>
+              }
+            />
           </div>
         </div>
       </header>
@@ -355,7 +348,7 @@ function Notifications() {
             <div className="max-h-[300px] overflow-y-auto">
               {activities.slice(0, 8).map((a) => (
                 <div key={a.id} className="flex items-start gap-2.5 rounded-[9px] px-2.5 py-2 transition-colors hover:bg-line/[0.04]">
-                  <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent/70" />
+                  <StatusDot tone="text-accent/70" className="mt-[7px] h-1.5 w-1.5" />
                   <div className="min-w-0">
                     <p className="truncate text-[12px] text-fg">{a.label}</p>
                     <p className="mt-0.5 text-[10.5px] text-faint">{timeAgo(a.created_at)}</p>

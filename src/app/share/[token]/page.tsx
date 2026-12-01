@@ -7,7 +7,7 @@ import { ArrowRight, Link2Off } from "lucide-react";
 
 import { MarkdownLite, toolName } from "@/components/output-ui";
 import { PageTitle } from "@/components/page-title";
-import { Spinner } from "@/components/ui";
+import { Spinner, StatusDot } from "@/components/ui";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { formatDate } from "@/lib/utils";
@@ -75,7 +75,7 @@ export default function SharePage() {
             <span className="text-[14px] font-medium tracking-[0.3em]">ORBIT</span>
           </Link>
           <span className="chip">
-            <span className="size-2 shrink-0 rounded-full bg-emerald-400" /> Shared output · read only
+            <StatusDot tone="text-emerald-400" /> Shared output · read only
           </span>
         </div>
       </header>

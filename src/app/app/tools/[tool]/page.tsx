@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { TOOL_ICONS } from "@/components/app-shell";
 import { downloadOutput, MarkdownLite, toolName } from "@/components/output-ui";
-import { EmptyState, Select, Spinner, Tabs, useToast } from "@/components/ui";
+import { EmptyState, Select, Spinner, StatusDot, Tabs, useToast } from "@/components/ui";
 import { AI_SETUP_STEPS, getTool } from "@/lib/tools";
 import { copyText, timeAgo } from "@/lib/utils";
 import { useWorkspace } from "@/lib/workspace";
@@ -158,7 +158,7 @@ function ToolWorkbench() {
           </div>
         </div>
         <span className="chip h-6">
-          <span className={`size-2 shrink-0 rounded-full ${providerReady ? "bg-emerald-400" : "bg-amber-400"}`} />
+          <StatusDot tone={providerReady ? "text-emerald-400" : "text-amber-400"} />
           {providerReady ? `Connected · ${tool.kind === "image" ? ai.imageModel : ai.textModel}` : "AI not configured"}
         </span>
       </div>

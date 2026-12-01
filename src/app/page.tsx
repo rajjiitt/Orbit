@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import LandingNav from "@/components/landing-nav";
 import ThemeToggle from "@/components/ThemeToggle";
+import { StatusDot } from "@/components/ui";
 import { TOOLS } from "@/lib/tools";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -336,15 +337,13 @@ function HeroPreview() {
       >
         <div className="flex items-center gap-3 border-b border-line/10 px-4 py-3">
           <span className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2 shrink-0 rounded-full bg-line/25" />
-            <span className="size-2 shrink-0 rounded-full bg-line/25" />
-            <span className="size-2 shrink-0 rounded-full bg-line/25" />
+            <StatusDot tone="text-line/25" />
+            <StatusDot tone="text-line/25" />
+            <StatusDot tone="text-line/25" />
           </span>
           <span className="whitespace-nowrap text-[11px] font-medium tracking-[0.18em] text-faint">ORBIT — STUDIO</span>
           <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[10.5px] text-faint">
-            <svg aria-hidden="true" viewBox="0 0 8 8" shapeRendering="geometricPrecision" className="h-1.5 w-1.5 text-emerald-400">
-              <circle cx="4" cy="4" r="4" fill="currentColor" />
-            </svg>
+            <StatusDot tone="text-emerald-400" className="h-1.5 w-1.5" />
             Autosaved
           </span>
         </div>

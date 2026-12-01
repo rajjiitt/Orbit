@@ -22,6 +22,20 @@ export function Skeleton({ className }: { className?: string }) {
   return <div className={cn("skeleton", className)} aria-hidden="true" />;
 }
 
+/** Status dot drawn as an SVG circle so it stays round at any DPI. */
+export function StatusDot({ tone, className }: { tone: string; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 8 8"
+      shapeRendering="geometricPrecision"
+      className={cn("h-2 w-2 shrink-0", tone, className)}
+    >
+      <circle cx="4" cy="4" r="4" fill="currentColor" />
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Dialog                                                             */
 /* ------------------------------------------------------------------ */

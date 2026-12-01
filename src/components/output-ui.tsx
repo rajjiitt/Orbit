@@ -13,7 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { TOOL_ICONS } from "@/components/app-shell";
-import { ContextMenuArea, Menu, Modal, useToast } from "@/components/ui";
+import { ContextMenuArea, Menu, Modal, StatusDot, useToast } from "@/components/ui";
 import { cn, copyText, timeAgo, uid } from "@/lib/utils";
 import type { Output } from "@/lib/types";
 import { TOOLS } from "@/lib/tools";
@@ -49,7 +49,7 @@ export function MarkdownLite({ text, className }: { text: string; className?: st
         <ul key={`ul-${key++}`} className="my-3 space-y-1.5 pl-1">
           {list.map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13.5px] leading-relaxed text-muted">
-              <span className="mt-[9px] size-1 shrink-0 rounded-full bg-faint" />
+              <StatusDot tone="text-faint" className="mt-[9px] h-1 w-1" />
               <span>{renderInline(item, i)}</span>
             </li>
           ))}

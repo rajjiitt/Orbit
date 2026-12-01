@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { TOOL_ICONS } from "@/components/app-shell";
 import { ProjectCard, ProjectFormDialog } from "@/components/project-ui";
-import { EmptyState } from "@/components/ui";
+import { EmptyState, StatusDot } from "@/components/ui";
 import { TOOLS, type ToolId } from "@/lib/tools";
 import { timeAgo } from "@/lib/utils";
 import { useWorkspace } from "@/lib/workspace";
@@ -218,7 +218,7 @@ export default function DashboardPage() {
               <ul className="space-y-3">
                 {activities.slice(0, 6).map((item) => (
                   <li key={item.id} className="flex gap-2.5">
-                    <span className="mt-[6px] size-1.5 shrink-0 rounded-full bg-accent/70" />
+                    <StatusDot tone="text-accent/70" className="mt-[6px] h-1.5 w-1.5" />
                     <div className="min-w-0">
                       <p className="text-[12px] leading-snug text-fg">{item.label}</p>
                       <p className="mt-0.5 text-[10.5px] text-faint">{timeAgo(item.created_at)}</p>

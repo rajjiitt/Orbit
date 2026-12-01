@@ -16,7 +16,7 @@ import {
   Trash2,
   UserRound,
 } from "lucide-react";
-import { PageHeader, Select, Spinner, Modal, useToast } from "@/components/ui";
+import { PageHeader, Select, Spinner, Modal, StatusDot, useToast } from "@/components/ui";
 import { AI_SETUP_STEPS } from "@/lib/tools";
 import { SETUP_STEPS } from "@/lib/supabase/config";
 import { downloadFile, slugify } from "@/lib/utils";
@@ -187,7 +187,7 @@ export default function SettingsPage() {
             <Cloud className="h-4 w-4 text-muted" strokeWidth={1.7} />
             <h2 className="text-[14px] font-medium">Connections</h2>
             <span className={`chip ml-auto ${mode === "demo" ? "border-amber-400/25 text-amber-300" : "border-emerald-400/25 text-emerald-300"}`}>
-              <span className={`size-2 shrink-0 rounded-full ${mode === "demo" ? "bg-amber-400" : "bg-emerald-400"}`} />
+              <StatusDot tone={mode === "demo" ? "text-amber-400" : "text-emerald-400"} />
               {mode === "demo" ? "Demo workspace" : "Cloud workspace"}
             </span>
           </div>
@@ -221,11 +221,11 @@ export default function SettingsPage() {
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <span className="chip">
-                  <span className={`size-2 shrink-0 rounded-full ${ai.text ? "bg-emerald-400" : "bg-amber-400"}`} />
+                  <StatusDot tone={ai.text ? "text-emerald-400" : "text-amber-400"} />
                   Text {ai.text ? `· ${ai.textModel}` : "not configured"}
                 </span>
                 <span className="chip">
-                  <span className={`size-2 shrink-0 rounded-full ${ai.image ? "bg-emerald-400" : "bg-amber-400"}`} />
+                  <StatusDot tone={ai.image ? "text-emerald-400" : "text-amber-400"} />
                   Image {ai.image ? `· ${ai.imageModel}` : "not configured"}
                 </span>
               </div>
