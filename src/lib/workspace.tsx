@@ -106,20 +106,19 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const loadCloud = useCallback(async () => {
     const supabase = getSupabaseBrowser();
     if (!supabase) return false;
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return false;
+    const { data: claimData } = await supabase.auth.getClaims();
+    const claims = claimData?.claims;
+    if (!claims?.sub) return false;
 
     setMode("cloud");
-    setUserId(user.id);
-    setEmail(user.email ?? null);
+    setUserId(claims.sub);
+    setEmail((claims.email as string | undefined) ?? null);
 
     const [profileRes, projectsRes, outputsRes, activitiesRes] = await Promise.all([
-      supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-      supabase.from("projects").select("*").eq("user_id", user.id).order("updated_at", { ascending: false }),
-      supabase.from("outputs").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(300),
-      supabase.from("activities").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(60),
+      supabase.from("profiles").select("*").eq("id", claims.sub).maybeSingle(),
+      supabase.from("projects").select("*").eq("user_id", claims.sub).order("updated_at", { ascending: false }),
+      supabase.from("outputs").select("*").eq("user_id", claims.sub).order("created_at", { ascending: false }).limit(300),
+      supabase.from("activities").select("*").eq("user_id", claims.sub).order("created_at", { ascending: false }).limit(60),
     ]);
 
     if (profileRes.data) {
@@ -130,8 +129,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         onboarded: Boolean(profileRes.data.onboarded),
       });
     } else {
-      await supabase.from("profiles").upsert({ id: user.id, name: user.email?.split("@")[0] ?? "Creator" });
-      setProfile({ ...defaultProfile, name: user.email?.split("@")[0] ?? "Creator" });
+      await supabase.from("profiles").upsert({ id: claims.sub, name: (claims.email as string | undefined)?.split("@")[0] ?? "Creator" });
+      setProfile({ ...defaultProfile, name: (claims.email as string | undefined)?.split("@")[0] ?? "Creator" });
     }
     setProjects((projectsRes.data ?? []) as Project[]);
     setOutputs((outputsRes.data ?? []) as Output[]);

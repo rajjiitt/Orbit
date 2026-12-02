@@ -4,6 +4,14 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/sup
 
 const PROTECTED = ["/app", "/onboarding"];
 const AUTH_ROUTES = ["/login", "/signup"];
+const AUTH_TIMEOUT_MS = 4000;
+
+function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error("auth-timeout")), ms)),
+  ]);
+}
 
 export async function middleware(request: NextRequest) {
   if (!isSupabaseConfigured) return NextResponse.next();
@@ -23,28 +31,31 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Local JWT verification (no auth-server round-trip per navigation). If the
+  // check cannot finish in time, let the request through instead of blocking
+  // tab switches; data is still protected by row-level security.
+  let signedIn = false;
+  let verified = false;
+  try {
+    const { data } = await withTimeout(supabase.auth.getClaims(), AUTH_TIMEOUT_MS);
+    signedIn = Boolean(data?.claims);
+    verified = true;
+  } catch {}
 
   const { pathname } = request.nextUrl;
 
-  if (!user && PROTECTED.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+  if (verified && !signedIn && PROTECTED.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
 
-  if (user && AUTH_ROUTES.includes(pathname)) {
+  if (signedIn && AUTH_ROUTES.includes(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/app";
     url.search = "";
     return NextResponse.redirect(url);
-  }
-
-  if (user && pathname === "/") {
-    // Landing stays public; no redirect. Keeps the marketing page reachable.
   }
 
   return response;

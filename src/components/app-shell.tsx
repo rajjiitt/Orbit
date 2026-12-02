@@ -55,6 +55,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { ready, mode, profile, email, activities, projects, outputs, signOut } = useWorkspace();
   const pathname = usePathname();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => setPendingHref(null), [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -124,7 +127,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
             <div className="space-y-0.5">
               {NAV.map((item) => (
-                <NavLink key={item.href} href={item.href} label={item.label} active={isActive(pathname, item.href)}>
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  label={item.label}
+                  active={isActive(pathname, item.href) || pendingHref === item.href}
+                  onClick={() => setPendingHref(item.href)}
+                >
                   <item.icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.7} />
                 </NavLink>
               ))}
@@ -147,8 +156,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="space-y-0.5">
               {TOOLS.map((tool) => {
                 const Icon = TOOL_ICONS[tool.id];
+                const href = `/app/tools/${tool.id}`;
                 return (
-                  <NavLink key={tool.id} href={`/app/tools/${tool.id}`} label={tool.name} active={pathname === `/app/tools/${tool.id}`}>
+                  <NavLink
+                    key={tool.id}
+                    href={href}
+                    label={tool.name}
+                    active={pathname === href || pendingHref === href}
+                    onClick={() => setPendingHref(href)}
+                  >
                     <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.7} />
                   </NavLink>
                 );
@@ -158,7 +174,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="space-y-2 border-t border-line/10 p-3">
-          <NavLink href="/app/settings" label="Settings" active={pathname.startsWith("/app/settings")}>
+          <NavLink
+            href="/app/settings"
+            label="Settings"
+            active={pathname.startsWith("/app/settings") || pendingHref === "/app/settings"}
+            onClick={() => setPendingHref("/app/settings")}
+          >
             <Settings className="h-[17px] w-[17px] shrink-0" strokeWidth={1.7} />
           </NavLink>
 
@@ -229,11 +250,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-line/10 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" style={{ background: "rgb(var(--surface) / 0.94)" }} aria-label="Primary">
         <div className="grid grid-cols-5">
           {MOBILE_NAV.map((item) => {
-            const active = isActive(pathname, item.href);
+            const active = isActive(pathname, item.href) || pendingHref === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setPendingHref(item.href)}
                 className={cn(
                   "flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium transition-colors",
                   active ? "text-accent" : "text-faint hover:text-muted",
@@ -259,15 +281,22 @@ function NavLink({
   active,
   children,
   className,
+  onClick,
 }: {
   href: string;
   label: string;
   active: boolean;
   children: React.ReactNode;
   className?: string;
+  onClick?: () => void;
 }) {
   return (
-    <Link href={href} className={cn("nav-item", active && "nav-item-active", className)} aria-current={active ? "page" : undefined}>
+    <Link
+      href={href}
+      onClick={onClick}
+      className={cn("nav-item", active && "nav-item-active", className)}
+      aria-current={active ? "page" : undefined}
+    >
       <span
         aria-hidden="true"
         className={cn(
